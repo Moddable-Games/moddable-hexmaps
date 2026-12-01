@@ -1,5 +1,20 @@
 # Moddable Hexmaps
 
+<!-- summary:start -->
+## Project Summary
+
+- **Purpose / client:** Moddable Games' shared hex-map engine and generator (in-house): seeded random maps, editing and JSON export for Nukes, Talisman: Hexed and Twilight Imperium (Hyper Imperium); embeddable via iframe. Ported from older WordPress tools (see CLAUDE.md).
+- **Stack:** Static HTML + vanilla JS + Canvas, zero runtime dependencies; optional Node script `scripts/generate-og.js` (needs the `canvas` npm package, no package.json in this checkout). Version 0.2.0 locally (`version.txt`).
+- **Local dev:** open `index.html` / `generate/index.html` directly, or via MAMP at `http://localhost/MODDABLE/moddable-hexmaps/`. No build step.
+- **Structure:** `js/` (xorshift PRNG, hex-math, hex-renderer, app controller incl. embed bridge), `data/` (per-game configs + hex/tile data), `generate/` (generator app), `docs/` (API docs), `css/`, `assets/`.
+- **Deploy / hosting:** GitHub Pages at hex.moddable.games (`CNAME`); embedded by the Nukes game (`../nukes`) via `generate/?game=nukes&boardonly=1&mode=edit`.
+- **Status:** dormant — this checkout is on `feature/nukes-embed-bridge` (last commit 2026-05-28, unmerged); `origin/main` was at v0.8.3, last commit 2026-06-25 (as of last fetch, 2026-08-10).
+- **TODOs / risks:**
+  - Local checkout is 127 commits behind `origin/main` (SVG renderer, npm `exports`, MCP server, more games, GA4). Its `hexmaps:requestExport`/`hexmaps:export` messages don't match the `hexmap:getMap`/`hexmap:mapData` API that Nukes and `origin/main` use.
+  - `origin/main` removes and gitignores `CLAUDE.md` — back it up before switching/pulling or it will be deleted.
+  - Embed bridge posts to `'*'` and does not check `event.origin`.
+<!-- summary:end -->
+
 **A shared hexagonal map framework for board game tools.**
 
 Generates, renders, and edits hex-based game boards. Used by Nukes, Talisman: Hexed, and Twilight Imperium (Hyper Imperium) — and available for any hex-based game.
